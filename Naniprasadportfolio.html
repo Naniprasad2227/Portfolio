@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macharla Naniprasad | Software Portfolio</title>
+  <meta name="description" content="Portfolio of Macharla Naniprasad, an aspiring software engineer focused on software development and data-driven systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --ink: #1f262d;
+      --muted: #566373;
+      --panel: #fffdf8;
+      --stroke: #d8ccb9;
+      --accent: #ef7d45;
+      --accent-2: #2f7a7a;
+      --spot: #f2d6ab;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(31, 38, 45, 0.12);
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(242, 214, 171, 0.4), transparent 28%),
+        radial-gradient(circle at 90% 85%, rgba(47, 122, 122, 0.18), transparent 24%),
+        linear-gradient(170deg, #f8f3eb 0%, #f2ebe1 45%, #ebe4d8 100%);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: radial-gradient(#000 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+      z-index: -1;
+    }
+
+    .wrap {
+      width: min(var(--max), 92vw);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(248, 243, 235, 0.82);
+      border-bottom: 1px solid rgba(216, 204, 185, 0.8);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.91rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(239, 125, 69, 0.14);
+    }
+
+    header {
+      padding: 72px 0 36px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 250px;
+      height: 250px;
+      border-radius: 30px;
+      background:
+        linear-gradient(140deg, rgba(47, 122, 122, 0.24), rgba(31, 38, 45, 0.16)),
+         center/cover no-repeat;
+      border: 1px solid rgba(216, 204, 185, 0.95);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: floatIn 700ms ease;
+    }
+
+    .portrait::after {
+      content: "MN";
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(120deg, var(--accent), #cf5f2b);
+      box-shadow: 0 10px 22px rgba(239, 125, 69, 0.35);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(216, 204, 185, 0.9);
+      background: rgba(255, 253, 248, 0.7);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+      animation: rise 620ms ease;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      line-height: 1.12;
+      margin-bottom: 10px;
+      animation: rise 720ms ease;
+    }
+
+    .typed {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-height: 1.4rem;
+      margin-bottom: 14px;
+      animation: rise 780ms ease;
+    }
+
+    .lead {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+      animation: rise 860ms ease;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      animation: rise 920ms ease;
+    }
+
+    .btn {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.91rem;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-main {
+      background: linear-gradient(100deg, var(--accent), #f29b5e);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(239, 125, 69, 0.33);
+    }
+
+    .btn-ghost {
+      color: var(--ink);
+      border-color: rgba(216, 204, 185, 0.95);
+      background: rgba(255, 253, 248, 0.8);
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      animation: rise 1000ms ease;
+    }
+
+    .stat {
+      background: rgba(255, 253, 248, 0.72);
+      border: 1px solid rgba(216, 204, 185, 0.95);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stat strong {
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    section {
+      padding-top: 26px;
+      margin-top: 20px;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .head h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.95rem);
+    }
+
+    .head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card,
+    .tile {
+      background: var(--panel);
+      border: 1px solid rgba(216, 204, 185, 0.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border: 1px solid rgba(47, 122, 122, 0.35);
+      background: rgba(47, 122, 122, 0.08);
+      color: var(--accent-2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .col-6 {
+      grid-column: span 6;
+    }
+
+    .col-4 {
+      grid-column: span 4;
+    }
+
+    .col-3 {
+      grid-column: span 3;
+    }
+
+    .tile {
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 90px;
+      height: 90px;
+      border-radius: 0 18px 0 28px;
+      background: linear-gradient(135deg, rgba(239, 125, 69, 0.18), rgba(239, 125, 69, 0));
+      pointer-events: none;
+    }
+
+    .tile h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.02rem;
+      margin-bottom: 5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tile .meta,
+    .tile small {
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tile ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tile li {
+      margin-bottom: 6px;
+    }
+
+    .skills .tile {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .skills p {
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 0.9rem;
+    }
+
+    .contact {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .icon-link {
+      width: 62px;
+      height: 62px;
+      border-radius: 17px;
+      border: 1px solid rgba(216, 204, 185, 0.95);
+      background: var(--panel);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-link:hover {
+      transform: translateY(-3px);
+      color: var(--accent);
+      box-shadow: 0 10px 24px rgba(239, 125, 69, 0.22);
+    }
+
+    .icon-link svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    footer {
+      margin: 34px 0 26px;
+      border-top: 1px solid rgba(216, 204, 185, 0.95);
+      padding-top: 18px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.52s ease, transform 0.52s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait {
+        width: 220px;
+        height: 220px;
+      }
+
+      .col-3 {
+        grid-column: span 4;
+      }
+
+      .col-4 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        position: static;
+      }
+
+      .nav {
+        min-height: 0;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      header {
+        padding-top: 38px;
+      }
+
+      .col-6,
+      .col-4,
+      .col-3 {
+        grid-column: span 12;
+      }
+
+      .contact {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">Naniprasad<span>.</span>portfolio</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#internships">Internships</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="home" class="wrap reveal">
+    <div class="hero">
+      <div class="portrait" aria-label="Profile photo placeholder"></div>
+      <div>
+        <h1>Macharla Naniprasad</h1>
+        <div class="typed" id="typed"></div>
+        <p class="lead">
+          Aspiring software engineer with strong computer science fundamentals and hands-on projects in software development
+          and data-driven systems. Focused on maintainable products, clean architecture, and measurable outcomes.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-main" href="https://drive.google.com/file/d/1bPYqv4N-gKIrNVZUQav6FQm82Ohrvy5t/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Resume</a>
+          <a class="btn btn-ghost" href="#projects">Explore Projects</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>CGPA</strong> B.Tech 7.7</div>
+          <div class="stat"><strong>CGPA</strong> Diploma 9.02</div>
+          <div class="stat"><strong>Focus</strong> Software Engineering</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="about" class="reveal">
+      <div class="head">
+        <h2>Profile Snapshot</h2>
+        <p>Driven by practical projects and systems thinking.</p>
+      </div>
+      <article class="card">
+        <p>
+          I am pursuing B.Tech in Computer Science Engineering at SR University and actively building real-world projects that connect
+          problem-solving with product thinking. I enjoy taking ideas from concept to implementation with clear architecture,
+          reliable code, and user-first design.
+        </p>
+        <div class="chips">
+          <span class="chip">Software Engineering</span>
+          <span class="chip">Data Science</span>
+          <span class="chip">Machine Learning</span>
+          <span class="chip">System design</span>
+          <span class="chip">Web Development</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" class="reveal">
+      <div class="head">
+        <h2>Education</h2>
+        <p>Academic progression and technical foundation.</p>
+      </div>
+      <div class="grid">
+        <article class="tile col-6">
+          <h3>SR University</h3>
+          <p class="meta">B.Tech in Computer Science Engineering</p>
+          <small>Aug 2024 - Present | Hanamkonda, Telangana</small>
+          <ul>
+            <li>CGPA: 7.7</li>
+            <li>Current focus: software development and data-driven systems.</li>
+          </ul>
+        </article>
+        <article class="tile col-6">
+          <h3>SVS Group of Institutions</h3>
+          <p class="meta">Diploma in Computer Science Engineering</p>
+          <small>Sep 2021 - Apr 2024 | Hanamkonda, Telangana</small>
+          <ul>
+            <li>CGPA: 9.02</li>
+            <li>Built strong programming and core computing fundamentals.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal skills">
+      <div class="head">
+        <h2>Skills & Tools</h2>
+        <p>Technologies used in real projects.</p>
+      </div>
+      <div class="grid">
+        <article class="tile col-3"><h3>Python</h3><p>Core programming and ML workflows.</p></article>
+        <article class="tile col-3"><h3>JavaScript</h3><p>Interactive interfaces and logic.</p></article>
+        <article class="tile col-3"><h3>DBMS & SQL</h3><p>Schema design and query optimization.</p></article>
+        <article class="tile col-3"><h3>HTML & CSS</h3><p>Responsive, accessible UI structure.</p></article>
+        <article class="tile col-3"><h3>Data Structures</h3><p>Algorithms and problem-solving.</p></article>
+        <article class="tile col-3"><h3>Machine Learning</h3><p>Model training and evaluation.</p></article>
+        <article class="tile col-3"><h3>Pandas & NumPy</h3><p>Data processing and analysis.</p></article>
+        <article class="tile col-3"><h3>Matplotlib & Seaborn</h3><p>Insightful visual storytelling.</p></article>
+        <article class="tile col-3"><h3>SciPy</h3><p>Scientific computing foundation.</p></article>
+        <article class="tile col-3"><h3>Git & GitHub</h3><p>Version control and collaboration.</p></article>
+        <article class="tile col-3"><h3>VS Code</h3><p>Primary development workflow.</p></article>
+        <article class="tile col-3"><h3>Jupyter & Colab</h3><p>Experimentation and notebooks.</p></article>
+      </div>
+    </section>
+
+    <section id="internships" class="reveal">
+      <div class="head">
+        <h2>Internships & Simulations</h2>
+        <p>Practical exposure through guided industry challenges.</p>
+      </div>
+      <div class="grid">
+        <article class="tile col-6">
+          <h3>Full Stack Python Virtual Internship, EduSkills</h3>
+          <p class="meta">Role: Full Stack Python Intern (Virtual)</p>
+          <small>Virtual Internship Program</small>
+          <ul>
+            <li>Worked on end-to-end web development tasks using Python and full stack concepts.</li>
+            <li>Built practical understanding of backend logic, frontend integration, and database usage.</li>
+            <li>Strengthened problem solving, debugging, and deployment-oriented development workflow.</li>
+          </ul>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://drive.google.com/file/d/1IQ0UpgPeyODhH8lkr4kFvk1xDHnz1pbc/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate</a>
+          </div>
+        </article>
+        <article class="tile col-6">
+          <h3>Data Science Job Simulation, British Airways (Virtual)</h3>
+          <p class="meta">Role: Data Science Simulation Participant</p>
+          <small>January 2026 | Duration: 3 hours</small>
+          <ul>
+            <li>Completed analytical tasks involving data cleaning and interpretation.</li>
+            <li>Applied data-centric problem solving and introductory predictive thinking.</li>
+            <li>Strengthened quick decision making in a business simulation context.</li>
+          </ul>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://drive.google.com/file/d/1Lft4i2sxin8ANssqUGaJbFlJLo1BdJ-m/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>Selected work in AI-powered and full stack solutions.</p>
+      </div>
+      <div class="grid">
+        <article class="tile col-6">
+          <h3>Smart Complaint System</h3>
+          <p class="meta">Role: Developer | Full Stack Web Application</p>
+          <small>Web Platform Project</small>
+          <ul>
+            <li>Built a platform to register, manage, and resolve user complaints efficiently.</li>
+            <li>Implemented structured workflows for complaint submission and status tracking.</li>
+            <li>Focused on usability, reliability, and responsive access across devices.</li>
+          </ul>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://smart-complaint-system-a87sz1ehw-naniprasad2227s-projects.vercel.app/" target="_blank" rel="noopener noreferrer">View Project</a>
+          </div>
+        </article>
+        <article class="tile col-6">
+          <h3>AI Resume Analyzer &amp; Job Matcher (GenAI Project)</h3>
+          <p class="meta">Role: Developer | GenAI, LLM APIs, Resume Parsing</p>
+          <small>Generative AI Project</small>
+          <ul>
+            <li>Built a GenAI-based resume analyzer using LLM APIs for scoring, skill gap analysis, and ATS feedback.</li>
+            <li>Implemented resume parsing and job-role matching to generate improvement suggestions.</li>
+          </ul>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://github.com/Naniprasad2227/AI-Resume-Analyzer-Job-Matcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="certifications" class="reveal">
+      <div class="head">
+        <h2>Certifications</h2>
+        <p>Continuous learning through industry platforms.</p>
+      </div>
+      <div class="grid">
+        <article class="tile col-3">
+          <h3>Python Essentials</h3>
+          <p class="meta">Cisco | 2025</p>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://drive.google.com/file/d/15KFmmmjHw0d3trpRfz2Ey2XxrzURxfBL/view?usp=sharing" target="_blank" rel="noopener noreferrer">View</a>
+          </div>
+        </article>
+        <article class="tile col-3">
+          <h3>AWS Cloud Computing</h3>
+          <p class="meta">AWS Academy | 2025</p>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://drive.google.com/file/d/1j0s1nsxN0QHT86PBv1cCwf5mOPvN7VlH/view?usp=sharing" target="_blank" rel="noopener noreferrer">View</a>
+          </div>
+        </article>
+        <article class="tile col-3">
+          <h3>Cisco Networking (CN)</h3>
+          <p class="meta">Cisco | 2023</p>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://drive.google.com/file/d/1_QSTwTa_Kot0AKFGJHQQbhS0XykdwPVR/view?usp=sharing" target="_blank" rel="noopener noreferrer">View</a>
+          </div>
+        </article>
+        <article class="tile col-3">
+          <h3>GitHub</h3>
+          <p class="meta">Microsoft | 2024</p>
+          <div class="buttons" style="margin-top: 10px; margin-bottom: 0;">
+            <a class="btn btn-ghost" href="https://drive.google.com/file/d/1PXINUH0HiQBI28z0cfu_Ho9Wr4Aw73yy/view?usp=sharing" target="_blank" rel="noopener noreferrer">View</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="head">
+        <h2>Contact</h2>
+        <p>Open to internships and collaborative opportunities.</p>
+      </div>
+      <div class="contact">
+        <a class="icon-link" href="mailto:naniprasadcharla@gmail.com" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-.4 3-7 5.25a1 1 0 0 1-1.2 0L4.4 7h15.2zM4 18V8.24l6.24 4.68a3 3 0 0 0 3.52 0L20 8.24V18H4z"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://github.com/Naniprasad2227" target="_blank" rel="noopener noreferrer" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.1 1.8 1.1 1 .1.6 2.4 3.4 1.7.1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.4-5.5-6.1 0-1.3.5-2.4 1.1-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.8 1.1 1.9 1.1 3.2 0 4.7-2.8 5.8-5.5 6.1.4.3.7 1 .7 2v3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/naniprasad-macharla/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.2 18H5.8V9.6h2.4V18zM7 8.5a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zM18 18h-2.4v-4.1c0-1-.4-1.7-1.3-1.7-.7 0-1.1.5-1.3 1-.1.2-.1.5-.1.8V18h-2.4V9.6h2.4v1.2c.3-.5.9-1.3 2.3-1.3 1.7 0 2.8 1.1 2.8 3.5V18z"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="tel:+919014920173" title="Phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V21c0 .6-.4 1-1 1C10.7 22 2 13.3 2 2.7c0-.6.4-1 1-1h4.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 2.2z"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Macharla Naniprasad. Built as a focused portfolio for internship opportunities.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var words = [
+        "I'm good at Web Development",
+        "I'm good at MERN Stack ",
+        "I'm good at Backend",
+        "I'm good at Machine Learning"
+      ];
+
+      var typed = document.getElementById("typed");
+      var wi = 0;
+      var ci = 0;
+      var deleting = false;
+
+      function typeLoop() {
+        var current = words[wi];
+        if (!deleting) {
+          ci += 1;
+          typed.textContent = current.slice(0, ci);
+          if (ci === current.length) {
+            deleting = true;
+            setTimeout(typeLoop, 1000);
+            return;
+          }
+        } else {
+          ci -= 1;
+          typed.textContent = current.slice(0, ci);
+          if (ci === 0) {
+            deleting = false;
+            wi = (wi + 1) % words.length;
+          }
+        }
+        setTimeout(typeLoop, deleting ? 40 : 68);
+      }
+
+      typeLoop();
+
+      var reveal = document.querySelectorAll(".reveal");
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      reveal.forEach(function (el, i) {
+        el.style.transitionDelay = (i * 45) + "ms";
+        observer.observe(el);
+      });
+
+      var links = document.querySelectorAll(".nav-links a");
+      var sections = document.querySelectorAll("header, section");
+
+      function setActiveLink() {
+        var y = window.scrollY + 100;
+        sections.forEach(function (sec) {
+          if (!sec.id) {
+            return;
+          }
+          if (sec.offsetTop <= y && sec.offsetTop + sec.offsetHeight > y) {
+            links.forEach(function (link) {
+              link.classList.toggle("active", link.getAttribute("href") === "#" + sec.id);
+            });
+          }
+        });
+      }
+
+      window.addEventListener("scroll", setActiveLink, { passive: true });
+      setActiveLink();
+    })();
+  </script>
+</body>
+</html>
